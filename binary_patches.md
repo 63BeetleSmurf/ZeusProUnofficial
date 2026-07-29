@@ -18,8 +18,8 @@ Change `C:\zeuspro\` -> `.\`
 ```
 
 ## Update version
-Change `4.0.5` -> `4.1.0`
-`0x495A7`: `30 2E 35` -> `31 2E 30`
+Change `4.0.5` -> `4.1.1`
+`0x495A7`: `30 2E 35` -> `31 2E 31`
 
 ## Update call to launch chm help file
 Change `USER32.DLL WinHelpA` -> `SHELL32.DLL ShellExecuteA`
@@ -29,12 +29,149 @@ Change `USER32.DLL WinHelpA` -> `SHELL32.DLL ShellExecuteA`
 Change extension `hlp` -> `chm`
 `0x496C4`: `68 6C 70` -> `63 68 6D`
 
-## Update file dialog hook to always return 1
-`0x41428`;
+# Open/Save Dialog Crash
+
+## Original
 ```
-53 56 8B 5C 24 10 83 7C 24 0C 00 0F 84 0F 01 00 00 83 FB 30 74 08 81 FB 10 01 00 00 75 17 FF 74 24 18 FF 74 24 18 53 FF 74 24 18 E8 B0 65 FF FF 5E 5B C2 10 00 3B 1D 74 8C 45 00 74 11 81 FB 11 01 00 00 75 29 66 81 7C 24 14 0E 04 75 20 6A 00 68 45 E1 00 00 68 11 01 00 00 FF 74 24 18 FF 15 F0 2B 40 00 B8 01 00 00 00 5E 5B C2 10 00 81 FB 00 C0 00 00 0F 82 A6 00 00 00 FF 74 24 0C E8 45 3B FF FF 89 C6 85 C0 75 25 6A F0 FF 74 24 10 FF 15 6C 2B 40 00 A9 00 00 00 40 74 12 FF 74 24 0C FF 15 70 2B 40 00 50 E8 1C 3B FF FF 89 C6 3B 1D 68 8C 45 00 75 13 FF 74 24 18 8B CE 8B 06 FF 90 84 00 00 00 5E 5B C2 10 00 3B 1D 6C 8C 45 00 75 0F 8B CE 8B 06 FF 90 88 00 00 00 5E 5B C2 10 00 3B 1D 64 8C 45 00 75 21 0F B7 44 24 1A 50 0F B7 44 24 1C 50 FF 74 24 1C 8B CE 8B 06 FF 90 8C 00 00 00 31 C0 5E 5B C2 10 00 3B 1D 70 8C 45 00 75 0F 8B CE 8B 06 FF 90 84 00 00 00 5E 5B C2 10 00 31 C0 5E 5B
+004388C9 | 8B4D BC                  | mov ecx,dword ptr ss:[ebp-44]           |
+004388CC | 8B01                     | mov eax,dword ptr ds:[ecx]              |
+004388CE | FF50 78                  | call dword ptr ds:[eax+78]              |
+004388D1 | EB 43                    | jmp zeuspro.438916                      |
 ```
-->
+## Patched
 ```
-B8 01 00 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+004388C9 | E9 66110100              | jmp zeuspro.449A34                      | Cave 1
+004388CE | 90                       | nop                                     |
+004388CF | 90                       | nop                                     |
+004388D0 | 90                       | nop                                     |
+004388D1 | 90                       | nop                                     |
+004388D2 | 90                       | nop                                     |
+```
+
+## Original
+```
+004388D3 | 8B4D BC                  | mov ecx,dword ptr ss:[ebp-44]           |
+004388D6 | 8B01                     | mov eax,dword ptr ds:[ecx]              |
+004388D8 | FF50 74                  | call dword ptr ds:[eax+74]              |
+004388DB | 8945 C0                  | mov dword ptr ss:[ebp-40],eax           |
+004388DE | EB 36                    | jmp zeuspro.438916                      |
+```
+## Patched
+```
+004388D3 | E9 7D110100              | jmp zeuspro.449A55                      | Cave 2
+004388D8 | 90                       | nop                                     |
+004388D9 | 90                       | nop                                     |
+004388DA | 90                       | nop                                     |
+004388DB | 90                       | nop                                     |
+004388DC | 90                       | nop                                     |
+004388DD | 90                       | nop                                     |
+004388DE | 90                       | nop                                     |
+004388DF | 90                       | nop                                     |
+```
+
+## Original
+```
+004422D6 | 3B1D 688C4500            | cmp ebx,dword ptr ds:[458C68]           |
+```
+## Patched
+```
+004422D6 | E9 AA770000              | jmp zeuspro.449A85                      | Cave 3
+004422DB | 90                       | nop                                     |
+```
+
+### Cave 1
+```
+00449A34 | 8B4D BC                  | mov ecx,dword ptr ss:[ebp-44]           |
+00449A37 | 85C9                     | test ecx,ecx                            |
+00449A39 | 74 05                    | je zeuspro.449A40                       |
+00449A3B | 8B01                     | mov eax,dword ptr ds:[ecx]              |
+00449A3D | FF50 78                  | call dword ptr ds:[eax+78]              |
+00449A40 | E9 D1EEFEFF              | jmp zeuspro.438916                      |
+```
+
+### Cave 2;
+```
+00449A55 | 8B4D BC                  | mov ecx,dword ptr ss:[ebp-44]           |
+00449A58 | 85C9                     | test ecx,ecx                            |
+00449A5A | 74 0D                    | je zeuspro.449A69                       |
+00449A5C | 8B01                     | mov eax,dword ptr ds:[ecx]              |
+00449A5E | FF50 74                  | call dword ptr ds:[eax+74]              |
+00449A61 | 8945 C0                  | mov dword ptr ss:[ebp-40],eax           |
+00449A64 | E9 ADEEFEFF              | jmp zeuspro.438916                      |
+00449A69 | C745 C0 00000000         | mov dword ptr ss:[ebp-40],0             |
+00449A70 | E9 A1EEFEFF              | jmp zeuspro.438916                      |
+```
+
+### Cave 3;
+```
+00449A85 | 85F6                     | test esi,esi                            |
+00449A87 | 0F84 BB88FFFF            | je zeuspro.442348                       |
+00449A8D | 3B1D 688C4500            | cmp ebx,dword ptr ds:[458C68]           |
+00449A93 | E9 4488FFFF              | jmp zeuspro.4422DC                      |
+```
+
+# Fix book card crash
+
+## Original
+```
+00403111 | FF75 08                  | push dword ptr ss:[ebp+8]               |
+00403114 | 68 34944500              | push zeuspro.459434                     |
+00403119 | 68 74A04400              | push zeuspro.44A074                     |
+0040311E | 8D85 18FEFFFF            | lea eax,dword ptr ss:[ebp-1E8]          |
+```
+## Patched
+```
+00403111 | E9 92690400              | jmp zeuspro.449AA8                      | Cave 4
+00403116 | 90                       | nop                                     |
+00403117 | 90                       | nop                                     |
+00403118 | 90                       | nop                                     |
+00403119 | 90                       | nop                                     |
+0040311A | 90                       | nop                                     |
+0040311B | 90                       | nop                                     |
+0040311C | 90                       | nop                                     |
+0040311D | 90                       | nop                                     |
+0040311E | 90                       | nop                                     |
+0040311F | 90                       | nop                                     |
+00403120 | 90                       | nop                                     |
+00403121 | 90                       | nop                                     |
+00403122 | 90                       | nop                                     |
+00403123 | 90                       | nop                                     |
+```
+
+## Original
+```
+0041643A | 8B8E 9C940000            | mov ecx,dword ptr ds:[esi+949C]         |
+00416440 | 83C1 4C                  | add ecx,4C                              |
+00416443 | 51                       | push ecx                                |
+```
+## Patched
+```
+0041643A | E9 9C360300              | jmp zeuspro.449ADB                      | Cave 5
+0041643F | 90                       | nop                                     |
+00416440 | 90                       | nop                                     |
+00416441 | 90                       | nop                                     |
+00416442 | 90                       | nop                                     |
+00416443 | 90                       | nop                                     |
+```
+
+## Cave 4
+```
+00449AA8 | 8B45 08                  | mov eax,dword ptr ss:[ebp+8]            |
+00449AAB | 85C0                     | test eax,eax                            |
+00449AAD | 0F84 C396FBFF            | je zeuspro.403176                       |
+00449AB3 | FF75 08                  | push dword ptr ss:[ebp+8]               |
+00449AB6 | 68 34944500              | push zeuspro.459434                     |
+00449ABB | 68 74A04400              | push zeuspro.44A074                     |
+00449AC0 | 8D85 18FEFFFF            | lea eax,dword ptr ss:[ebp-1E8]          |
+00449AC6 | E9 5996FBFF              | jmp zeuspro.403124                      |
+```
+
+## Cave 5
+```
+00449ADB | 8B8E 9C940000            | mov ecx,dword ptr ds:[esi+949C]         |
+00449AE1 | 85C9                     | test ecx,ecx                            |
+00449AE3 | 74 03                    | je zeuspro.449AE8                       |
+00449AE5 | 83C1 4C                  | add ecx,4C                              |
+00449AE8 | 51                       | push ecx                                |
+00449AE9 | E9 56C9FCFF              | jmp zeuspro.416444                      |
 ```

@@ -1,11 +1,11 @@
 ; Define installer settings
 [Setup]
 AppName=Zeus Pro
-AppVersion=4.0.6
+AppVersion=4.1.1
 DefaultDirName={commonpf}\ZeusPro
 DefaultGroupName=Geeksoft
 UninstallDisplayIcon={app}\zeuspro.exe
-OutputBaseFilename=zeus_pro_4.0.6_install
+OutputBaseFilename=zeus_pro_4.1.1_install
 Compression=lzma
 SolidCompression=yes
 PrivilegesRequired=admin
@@ -18,7 +18,7 @@ function IsUpgrade(): Boolean;
 var
   ExistingVersion: String;
 begin
-  if RegQueryStringValue(HKLM, 'Software\GeekSoft\ZeusPro\build1', 'version', ExistingVersion) then
+  if RegQueryStringValue(HKCU, 'Software\GeekSoft\ZeusPro\build1', 'version', ExistingVersion) then
   begin
     if ExistingVersion <> '{#SetupSetting("AppVersion")}' then
     begin
@@ -39,21 +39,24 @@ end;
 Name: "desktopicon"; Description: "Create a Desktop shortcut"; GroupDescription: "Additional tasks:";
 Name: "startmenuicon"; Description: "Create a Start Menu shortcut"; GroupDescription: "Additional tasks:";
 
+[Dirs]
+Name: "{app}"; Permissions: users-modify
+
 [Files]
 Source: "C:\Users\User\Documents\ZeusPro\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{commondesktop}\Zeus Pro"; Filename: "{app}\zeuspro.exe"; Tasks: desktopicon
-Name: "{group}\Geeksoft\Zeus Pro"; Filename: "{app}\zeuspro.exe"; Tasks: startmenuicon
+Name: "{group}\Zeus Pro"; Filename: "{app}\zeuspro.exe"; Tasks: startmenuicon
 
 [Registry]
 ; Ensure full registry key removal on uninstall
 Root: HKCU; Subkey: "Software\GeekSoft\ZeusPro"; Flags: uninsdeletekey
 
 ; Store version info in registry
-Root: HKCU64; Subkey: "Software\GeekSoft\ZeusPro\build1"; ValueType: string; ValueName: "version"; ValueData: "{#SetupSetting("AppVersion")}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\GeekSoft\ZeusPro\build1"; ValueType: string; ValueName: "version"; ValueData: "{#SetupSetting("AppVersion")}"; Flags: uninsdeletekey
 ; Store installation path in registry
-Root: HKCU64; Subkey: "Software\GeekSoft\ZeusPro\build1"; ValueType: string; ValueName: "zeusdir"; ValueData: "{app}\"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\GeekSoft\ZeusPro\build1"; ValueType: string; ValueName: "zeusdir"; ValueData: "{app}\"; Flags: uninsdeletekey
 
 ; File associations
 ; Gimmick file
@@ -76,9 +79,6 @@ Root: HKCR; Subkey: "ZIMFile\DefaultIcon"; ValueType: string; ValueData: "{app}\
 Root: HKCR; Subkey: ".ZMS"; ValueType: string; ValueData: "ZMSFile"; Flags: uninsdeletevalue
 Root: HKCR; Subkey: "ZMSFile"; ValueType: string; ValueData: "Zeus Move Set"; Flags: uninsdeletekey
 Root: HKCR; Subkey: "ZMSFile\DefaultIcon"; ValueType: string; ValueData: "{app}\zeuspro.exe,6"
-
-[UninstallDelete]
-Type: filesandordirs; Name: "{app}"
 
 [Run]
 Filename: "{app}\zeuspro.exe"; Description: "Launch Zeus Pro"; Flags: runascurrentuser postinstall nowait skipifsilent

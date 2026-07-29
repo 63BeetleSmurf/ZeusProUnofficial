@@ -19,7 +19,7 @@
 - Updated title for consistency (Titles -> Team Editor)
 
 ### About Dialog (105)
-- Updated version label (4.0.5 -> 4.1.0)
+- Updated version label (4.0.5 -> 4.1.1)
 - Updated copyright label ( (C) -> ©)
 - Added shortcut to Ok button (Alt + O)
 
@@ -60,12 +60,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <assemblyIdentity
-    version="4.1.0.0"
-    processorArchitecture="*"
+    version="4.1.1.0"
+    processorArchitecture="x86"
     name="Zeus Pro"
     type="win32"
   />
-  <description>Zeus Pro 4.0.6</description>
+  <description>Zeus Pro 4.1.1</description>
   <dependency>
     <dependentAssembly>
       <assemblyIdentity
@@ -78,7 +78,15 @@
       />
     </dependentAssembly>
   </dependency>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
 </assembly>
+
 ```
 
 ## Icon Changes

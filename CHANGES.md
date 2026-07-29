@@ -1,3 +1,14 @@
+# Version 4.1.1
+
+## Fixed
+- Crash when running card before setting commentators.
+
+## Changed
+- Implementation of open save dialogue crash fix.
+- Version updated from 4.1.0 to 4.1.1.
+- Manifest to disable file/registry virtualisation.
+
+
 # Version 4.1.0
 
 ## Fixed
@@ -22,6 +33,7 @@
 ## Removed
 - Registering of file associations in exe.
 
+
 # Version 4.0.6
 
 ## Fixed
@@ -35,4 +47,3 @@
 ## Added
 - Original Z-Pro icon which was replaced by 2006 version.
 - New Z-Pro barbed wire icon.
-
